@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="{% static 'js/angular.min.js' %}"></script>
+    <title>{% block title %}Django + Angular{% endblock %}</title>
+    {% block style %} {%endblock %}
+</head>
+<body ng-app="RootApp" {%if angular %}ng-controller="{{angular}}" ng-cloak{% endif %}>
+    
+    
+    {% block content %}
+    {% endblock %}
+
+    <script type="text/javascript" src="{% static 'js/jquery-4.0.min.js'%}"></script>
+
+    <script type="text/javascript" src="{% static 'js/app.js'%}"></script>
+    {% block js %}
+    {% endblock %}
+    <script>
+        app.controller('{{angular}}', ['$scope', '$http', {{angular}}]);
+    </script>
+</body>
+</html>

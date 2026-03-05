@@ -1,0 +1,54 @@
+{% extends 'default.html'%}
+{%load static%}
+
+{% block style %} 
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f7f6;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .count-button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .count-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{%endblock %}
+
+{% block content %}
+<main>
+    <div class="container">
+        <button class="count-button" ng-click="add()">Count [[count]]</button>
+    </div>
+</main>
+{% endblock %}
+
+
+
+{% block js %}
+<script src="{% static 'js/app/indexController.js' %}"></script>
+{% endblock%}
